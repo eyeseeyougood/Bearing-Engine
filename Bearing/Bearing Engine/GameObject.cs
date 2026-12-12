@@ -29,7 +29,7 @@ public class GameObject : IMetadata
     [HideFromInspector]
     public List<Component> components { get; set; }
 
-    private GameObject _parent = null;
+    private GameObject? _parent = null;
 
     public GameObject()
     {
@@ -145,7 +145,11 @@ public class GameObject : IMetadata
                 return i;
             }
 
-            i.GetChildFromName(name);
+            GameObject? obj = i.GetChildFromName(name);
+            if (obj is not null && obj.name == name)
+            {
+                return i;
+            }
         }
 
         return result;
@@ -176,7 +180,7 @@ public class GameObject : IMetadata
     }
 
     [DontSerialise]
-    public GameObject parent
+    public GameObject? parent
     {
         get { return _parent; }
         set {
@@ -184,7 +188,7 @@ public class GameObject : IMetadata
                 _parent.immediateChildren.Remove(this);
             _parent = value;
             if (value == null) { return; }
-            _parent.immediateChildren.Add(this);
+            _parent?.immediateChildren.Add(this);
             transform.parent = value.transform;
             OnParentChanged();
         }

@@ -2,6 +2,7 @@
 in vec2 aPosition;
 in vec2 aTexCoord;
 
+uniform float zValue;
 uniform vec2 position;
 uniform float rot;
 uniform vec2 scale;
@@ -26,7 +27,7 @@ void main()
 
     pos = newPos;
 
-    vec3 final = vec3(newPos, 0.0);
+    vec3 final = vec3(newPos, zValue);
 
     gl_Position = vec4(final, 1.0) * view * projection;
     

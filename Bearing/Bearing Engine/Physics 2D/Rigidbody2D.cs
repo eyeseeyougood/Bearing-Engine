@@ -85,10 +85,10 @@ public class Rigidbody2D : Component
     private Vector2 prevPos = Vector2.One;
     private void PosChanged()
     {
-        if (prevPos != Transform().position)
+        if (prevPos != Transform().worldPosition)
         {
-            prevPos = Transform().position;
-            SetPosition(Transform().position, false);
+            prevPos = Transform().worldPosition;
+            SetPosition(Transform().worldPosition, false);
         }
     }
 
@@ -102,7 +102,7 @@ public class Rigidbody2D : Component
     private void UpdateFromModelMatrix()
     {
         B2Rot rot = new B2Rot(MathF.Cos(Transform().rotation), MathF.Sin(Transform().rotation));
-        B2Bodies.b2Body_SetTransform(body, Transform().position.ToB2Vector(), rot);
+        B2Bodies.b2Body_SetTransform(body, Transform().worldPosition.ToB2Vector(), rot);
     }
 
     private Transform2D Transform()

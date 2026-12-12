@@ -24,7 +24,7 @@ void main()
     pos = vec3(vec4(localPos, 1.0f)*model);
 
     gl_Position = vec4(localPos, 1.0) * model * view * projection;
-
+    
     Normal = aNormal*mat3(model);
     
     texCoord = aTexCoord;

@@ -1,5 +1,6 @@
 using Silk.NET.Input;
 using Silk.NET.OpenGL;
+using Silk.NET.Windowing;
 using Bearing.Multiplayer;
 using OpenTK.Mathematics;
 
@@ -27,6 +28,8 @@ public class Game
     public event Action onTitleChangeableChanged = () => {};
 
     public bool titleChangeable { get; private set; } = false;
+
+    public bool allowFullscreen = true;
 
     public Vector2 ClientSize;
 
@@ -68,11 +71,13 @@ public class Game
     {
         instance = this;
 
+        LoadSettings();
+
         ClientSize = Program.GetClientSize();
 
         camera = new Camera(new Vector3(0,2,4f), ClientSize.X / ClientSize.Y);
 
-        // init stuff
+        // init stuff 
         Time.Init();
 
         Gizmos.Init();
@@ -93,6 +98,20 @@ public class Game
         rootLoaded.Invoke();
 
         UIManager.Init();
+    }
+
+    private void LoadSettings()
+    {
+        if (SceneSettingsManager.SettingsExist("General"))
+        {
+            Dictionary<string, string>? settings = SceneSettingsManager.GetSettings("General");
+
+            if (settings is not null)
+            {
+                if (settings.ContainsKey("windowTitle"))
+                    allowFullscreen = settings["allowFullscreen"] == "True";
+            }
+        }
     }
 
     public void OnTextInput(IKeyboard keyboard, char c)
@@ -122,7 +141,18 @@ public class Game
         gameTick.Invoke();
         root.Tick((float)dt);
 
+        HandleFullscreen();
+
         Input.Tick((float)dt);
+    }
+
+    private void HandleFullscreen()
+    {
+        if (Input.GetKeyDown(Key.F11) && Program.window is not null && allowFullscreen)
+        {
+            Program.window.WindowState = Program.window.WindowState == WindowState.Fullscreen ? WindowState.Normal
+                                                                                              : WindowState.Fullscreen;
+        }
     }
 
     public void OnRender(double dt)

@@ -12,6 +12,10 @@ public class SpriteRenderer : Renderable
     public bool playingAnim { get; private set; } = false;
     public float fps = 5;
 
+    public float zValue { get; set; } = 0.0f;
+
+    public bool visible { get; set; } = true;
+
     private bool _flipY;
     public bool flipY
     {
@@ -74,6 +78,25 @@ public class SpriteRenderer : Renderable
         sprite.SetTexture(Texture.LoadFromResource(texture));
     }
 
+    public SpriteRenderer(string embeddedTexture)
+    {
+        if (quad == null)
+            quad = new Mesh2D(EmbeddedResource.GetModel("eng/Quad.obj"));
+
+        mesh = quad;
+        material = new Material()
+        {
+            shader = new Shader("eng/default2D.vert", "eng/texture.frag"),
+
+            parameters = new List<ShaderParam>()
+            {
+                new ShaderParam() { name = "mainColour", value = new List<object> {1.0f, 1.0f, 1.0f, 1.0f} },
+            },
+        };
+
+        sprite.SetTexture(embeddedTexture);
+    }
+
     public override void OnLoad()
     {
         GL GL = GLContext.gl;
@@ -130,6 +153,9 @@ public class SpriteRenderer : Renderable
  
     public override unsafe void Render()
     {
+        if (!visible)
+            return;
+
         GL GL = GLContext.gl;
 
         material.Use();
@@ -139,9 +165,10 @@ public class SpriteRenderer : Renderable
         GL.BindBuffer(BufferTargetARB.ElementArrayBuffer, ebo);
 
         Transform2D transform = ((Transform2D)gameObject.transform);
-        material.PassValue("position", transform.position);
-        material.PassValue("rot", transform.rotation);
-        material.PassValue("scale", transform.scale * new Vector2(flipX?-1:1,flipY?-1:1));
+        material.PassValue("zValue", zValue);
+        material.PassValue("position", transform.worldPosition);
+        material.PassValue("rot", transform.worldRotation * -MathHelper.DegToRad);
+        material.PassValue("scale", transform.worldScale * new Vector2(flipX?-1:1,flipY?-1:1));
         material.PassValue("view", Game.instance.camera.GetViewMatrix());
         material.PassValue("projection", Game.instance.camera.GetProjectionMatrix());
 

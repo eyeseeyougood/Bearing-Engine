@@ -58,6 +58,7 @@ public abstract class Resource : IMetadata
 
 public class EmbeddedResource : Resource
 {
+    // TODO: next major version needs to remove this fr and replace with a constructor
     public static EmbeddedResource FromPath(string path, string type = "unknown")
     {
         EmbeddedResource r = new EmbeddedResource();

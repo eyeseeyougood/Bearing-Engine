@@ -27,7 +27,6 @@ public abstract class Component : IMetadata
     protected void Delay(Action func, float seconds)
     {
         delays.Add((func, Time.now + seconds));
-
     }
     
     protected Transform3D GetTransform3D()

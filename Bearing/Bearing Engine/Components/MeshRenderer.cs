@@ -76,6 +76,9 @@ public class MeshRenderer : Renderable, IBSTSerialisable
 
     public override void OnLoad()
     {
+        if (mesh is null)
+            return;
+
         GL GL = GLContext.gl;
 
         float[] vertexData = mesh.GetVertexData();
@@ -155,6 +158,11 @@ public class MeshRenderer : Renderable, IBSTSerialisable
 
         if (texture2 != null)
             texture2.Use(TextureUnit.Texture2);
+
+        // TODO: FIX, these lines must be added somehow into here for the other textures to work
+        //material.PassValue("texture0", 0);
+        //material.PassValue("texture1", 1);
+        //material.PassValue("texture2", 2);
 
         BeforeRender();
 

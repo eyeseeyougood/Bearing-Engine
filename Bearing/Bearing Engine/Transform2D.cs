@@ -23,13 +23,13 @@ public class Transform2D : Transform
             InvokeTransformChanged();
         }
     }
-
+    
     public float rotation
     {
-        get { return _rotation; }
+        get { return _rotation * MathHelper.RadToDeg; }
         set
         {
-            _rotation = value;
+            _rotation = MathHelper.DegToRad * value;
             InvokeRotationChanged();
             InvokeTransformChanged();
         }
@@ -46,11 +46,50 @@ public class Transform2D : Transform
         }
     }
 
+    public Vector2 worldPosition
+    {
+        get {
+            if (parent is not null)
+            {
+                Transform2D p = (Transform2D)parent;
+                return p.worldPosition + _position * p.worldScale;
+            }
+
+            return _position;
+        }
+    }
+
+    public float worldRotation
+    {
+        get {
+            if (parent is not null)
+            {
+                Transform2D p = (Transform2D)parent;
+                return (p.worldRotation + _rotation) * MathHelper.RadToDeg;
+            }
+
+            return _rotation * MathHelper.RadToDeg;
+        }
+    }
+
+    public Vector2 worldScale
+    {
+        get {
+            if (parent is not null)
+            {
+                Transform2D p = (Transform2D)parent;
+                return p.worldScale * _scale;
+            }
+
+            return _scale;
+        }
+    }
+
     public Vector2 GetRight()
     {
         Vector2 result = new Vector2(
-            MathF.Cos(rotation),
-            MathF.Sin(rotation)
+            MathF.Cos(worldRotation),
+            MathF.Sin(worldRotation)
             );
 
         return result.Normalized();
@@ -59,8 +98,8 @@ public class Transform2D : Transform
     public Vector2 GetUp()
     {
         Vector2 result = new Vector2(
-            MathF.Cos(rotation+90),
-            MathF.Sin(rotation+90)
+            MathF.Cos(worldRotation+90),
+            MathF.Sin(worldRotation+90)
             );
 
         return result.Normalized();

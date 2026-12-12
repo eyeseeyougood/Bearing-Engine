@@ -111,6 +111,40 @@ public static class Extensions
             };
     }
 
+    ///<summary>
+    ///Thanks to Freya Holmér for explaining how this framerate-independent version of lerp works!
+    ///Source: https://www.youtube.com/watch?v=LSNQuFEDOyQ
+    ///</summary>
+    public static float FILerpFloat(float a, float b, float r, float dt)
+    {
+        return (a-b) * MathF.Pow(r, dt) + b;
+    }
+
+    ///<summary>
+    ///Thanks to Freya Holmér for explaining how this framerate-independent version of lerp works!
+    ///Source: https://www.youtube.com/watch?v=LSNQuFEDOyQ
+    ///</summary>
+    public static Vector3 FILerp(this Vector3 a, Vector3 b, float r, float dt)
+    {
+        return new Vector3(
+            FILerpFloat(a.X, b.X, r, dt),
+            FILerpFloat(a.Y, b.Y, r, dt),
+            FILerpFloat(a.Z, b.Z, r, dt)
+            );
+    }
+
+    ///<summary>
+    ///Thanks to Freya Holmér for explaining how this framerate-independent version of lerp works!
+    ///Source: https://www.youtube.com/watch?v=LSNQuFEDOyQ
+    ///</summary>
+    public static Vector2 FILerp(this Vector2 a, Vector2 b, float r, float dt)
+    {
+        return new Vector2(
+            FILerpFloat(a.X, b.X, r, dt),
+            FILerpFloat(a.Y, b.Y, r, dt)
+            );
+    }
+
     public static T? GetMeta<T>(this IMetadata m, int index = 0)
     {
         if (index >= m.metadata.Length || index < 0)

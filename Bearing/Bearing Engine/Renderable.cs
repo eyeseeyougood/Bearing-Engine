@@ -3,10 +3,29 @@ namespace Bearing;
 
 public class Renderable : Component
 {
-    public Material material { get; set; } = Material.fallback;
+    public Material _material = Material.fallback;
+    /// <summary> NEVER EVER EVER EVER EVER EVER EVER EVER EVER CHANGE THE MATERIAL IN ONLOAD() EVER! </summary>
+    public Material material
+    {
+        get{
+            return _material;
+        }
+        set{
+            _material = value;
+
+            material.Use();
+            LoadAttribs();
+        }
+    }
 
     /// <summary>Call at end of override, ENSURE MATERIAL IS SET BEFORE CALLING</summary>
-    public override void OnLoad(){ material.Use(); LoadAttribs(); Game.instance.AddRenderable(this); }
+    public override void OnLoad()
+    {
+        material.Use();
+        LoadAttribs();
+
+        Game.instance.AddRenderable(this);
+    }
     public override void OnTick(float dt){base.OnTick(dt);}
     public override void Cleanup(){ Game.instance.RemoveRenderable(this); }
 

@@ -6,7 +6,7 @@ public class CubeEmissionShape3D : ParticleEmissionShape3D
 {
 	public float halfSize = 0.5f;
 
-	public override List<ParticleEmitter3D.Particle3D> GenerateParticles(int count, Matrix4 baseModel, float velocityMod = 1)
+	public override List<ParticleEmitter3D.Particle3D> GenerateParticles(int count, Matrix4 baseModel, ParticleEmitter3D emitter)
     {
     	List<ParticleEmitter3D.Particle3D> result = new List<ParticleEmitter3D.Particle3D>();
 
@@ -28,7 +28,8 @@ public class CubeEmissionShape3D : ParticleEmissionShape3D
                 Random.Shared.Next(-10,10)/10f,
                 Random.Shared.Next(-10,10)/10f,
                 Random.Shared.Next(-10,10)/10f
-            ) * velocityMod;
+            ) * emitter.velocity;
+            particle.lifetime = emitter.lifetime;
             result.Add(particle);
         }
 
